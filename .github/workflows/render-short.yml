@@ -1,0 +1,82 @@
+name: Render RicksClips 3D Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      short_dir:
+        description: Short directory relative to repo root
+        required: false
+        default: shorts/01-marching-bridge
+      mode:
+        description: Render mode (full, preview, stills)
+        required: false
+        default: full
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies (FFmpeg, Chrome/Chromium, Mesa WebGL)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libgl1 libegl1 libgles2 || \
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libgl1 libegl1 libgles2
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1 && ! command -v chromium-browser >/dev/null 2>&1; then
+            sudo apt-get install -y -qq chromium || sudo apt-get install -y -qq chromium-browser
+          fi
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          echo "CHROME=$CHROME_BIN" >> "$GITHUB_ENV"
+          echo "Using browser: $CHROME_BIN"
+
+      - name: Install Python packages (edge-tts, pillow)
+        run: |
+          python3 -m pip install --upgrade pip -q
+          python3 -m pip install -q edge-tts pillow
+
+      - name: Fetch 3D rigs & fonts
+        run: |
+          mkdir -p engine/assets/rigs engine/assets/horse engine/assets/props/polyhaven engine/film
+          FETCH_PROPS=0 bash scripts/fetch-assets.sh
+
+      - name: Install Node dependencies
+        working-directory: engine
+        run: npm install --no-audit --no-fund
+
+      - name: Render keyframe contact sheet
+        run: |
+          SHORT="${{ inputs.short_dir || 'shorts/01-marching-bridge' }}"
+          bash build_short.sh "$SHORT" --stills 1 7 15 24 31 37
+
+      - name: Render video (${{ inputs.mode || 'full' }})
+        run: |
+          SHORT="${{ inputs.short_dir || 'shorts/01-marching-bridge' }}"
+          MODE="${{ inputs.mode || 'full' }}"
+          if [ "$MODE" = "preview" ]; then
+            bash build_short.sh "$SHORT" --preview
+          elif [ "$MODE" != "stills" ]; then
+            bash build_short.sh "$SHORT"
+          fi
+
+      - name: Upload rendered short & stills
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-short
+          path: |
+            ${{ inputs.short_dir || 'shorts/01-marching-bridge' }}/out/final.mp4
+            ${{ inputs.short_dir || 'shorts/01-marching-bridge' }}/out/preview.mp4
+            ${{ inputs.short_dir || 'shorts/01-marching-bridge' }}/out/contact-sheet.jpg
+            ${{ inputs.short_dir || 'shorts/01-marching-bridge' }}/out/still-*.jpg
+          if-no-files-found: warn

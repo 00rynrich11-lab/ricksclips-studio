@@ -1,0 +1,37 @@
+{
+  "title": "Why Soldiers Never March Across Bridges",
+  "lines": [
+    {
+      "id": "hook",
+      "vo": "He ordered sixty soldiers to break step and shuffle like tourists across a bridge."
+    },
+    {
+      "id": "context",
+      "vo": "You see, two rival captains are racing across a deep canyon, and whoever hits the fort first wins the general's gold."
+    },
+    {
+      "id": "mock",
+      "vo": "The other captain bursts out laughing. Look at them stumbling! Left, right, left, right—this is how real men march!"
+    },
+    {
+      "id": "stubborn",
+      "vo": "Don't match the beat. Break step."
+    },
+    {
+      "id": "early",
+      "vo": "The rival column marches onto the bridge in perfect lockstep—boots slamming together like one giant hammer. Halfway across, they're already grinning back."
+    },
+    {
+      "id": "disaster",
+      "vo": "Then the iron chains start singing. Glowing red cracks race down the deck, a main bolt snaps like a gunshot, and the whole bridge twists sideways into the river."
+    },
+    {
+      "id": "science",
+      "vo": "At two steps per second, tiny footsteps stack up into forty times the force—just like pushing a kid on a swing at the exact right beat."
+    },
+    {
+      "id": "loop",
+      "vo": "And at the next canyon, when the whistle blew..."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "text": "2 STEPS / SEC",
+    "from": "early",
+    "plus": 0.4,
+    "to": "disaster",
+    "toPlus": -0.1,
+    "y": 0.16,
+    "size": 100,
+    "color": "#ffe36b"
+  },
+  {
+    "text": "2 Hz = 40× FORCE",
+    "from": "science",
+    "plus": 0.6,
+    "to": "loop",
+    "toPlus": -0.2,
+    "y": 0.16,
+    "size": 98,
+    "color": "#ff6b4a"
+  }
+]

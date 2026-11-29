@@ -1,0 +1,10 @@
+[
+  { "type": "whoosh", "at": "context", "plus": 0.0 },
+  { "type": "whoosh", "at": "stubborn", "plus": 0.0 },
+  { "type": "march_burst", "at": "early", "plus": 0.3, "count": 9, "step": 0.5, "amp": 0.32 },
+  { "type": "hum", "at": "disaster", "plus": 0.0, "dur": 3.0, "amp": 0.28 },
+  { "type": "snap", "at": "disaster", "plus": 2.8, "amp": 0.62 },
+  { "type": "boom", "at": "disaster", "plus": 3.5, "dur": 2.2, "amp": 0.60 },
+  { "type": "ping", "at": "science", "plus": 0.6, "amp": 0.28 },
+  { "type": "whistle", "at": "loop", "plus": 1.1, "amp": 0.26 }
+]
